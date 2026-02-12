@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>🧾 Billing System</h1>
+
+<div class="scan-area">
+    <label for="barcode">Scan Barcode:</label>
+    <input type="text" id="barcode" name="barcode" autofocus>
+    <div id="message"></div>
+</div>
+
+<h2>Cart</h2>
+<div id="cart-container">
+    {% include '_cart.html' %}   {# separate partial for AJAX reload #}
+</div>
+
+<div class="payment-actions">
+    <form action="{{ url_for('checkout_cash') }}" method="post">
+        <button type="submit" class="btn btn-cash">💵 Pay with Cash</button>
+    </form>
+    <form action="{{ url_for('checkout_qr') }}" method="post">
+        <button type="submit" class="btn btn-qr">📲 Pay with QR</button>
+    </form>
+</div>
+{% endblock %}

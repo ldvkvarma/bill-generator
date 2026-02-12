@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>📲 QR Payment</h1>
+
+<h3>Cart Summary</h3>
+<table>
+    <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+    <tbody>
+    {% for item in cart %}
+    <tr><td>{{ item.name }}</td><td>{{ item.quantity }}</td><td>${{ item.price }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+<p><strong>Total: ${{ "%.2f"|format(total) }}</strong></p>
+
+<div class="qr-container">
+    <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code">
+    <p>Scan this QR to pay (simulated)</p>
+</div>
+
+<form action="{{ url_for('confirm_payment') }}" method="post">
+    <button type="submit" class="btn btn-confirm">✅ Confirm Payment</button>
+</form>
+<a href="{{ url_for('index') }}">← Cancel</a>
+{% endblock %}

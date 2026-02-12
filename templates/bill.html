@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>🧾 Bill #{{ bill.id }}</h1>
+<p>Date: {{ bill.date.strftime('%Y-%m-%d %H:%M') }}</p>
+<p>Payment: {{ bill.payment_method }}</p>
+
+<table>
+    <thead>
+        <tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr>
+    </thead>
+    <tbody>
+        {% for bill_item, item in items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ bill_item.quantity }}</td>
+            <td>${{ "%.2f"|format(bill_item.price) }}</td>
+            <td>${{ "%.2f"|format(bill_item.quantity * bill_item.price) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3"><strong>Total</strong></td><td><strong>${{ "%.2f"|format(bill.total) }}</strong></td></tr>
+    </tfoot>
+</table>
+
+<button onclick="window.print()">🖨️ Print Bill</button>
+<a href="{{ url_for('index') }}">New Bill</a>
+{% endblock %}
